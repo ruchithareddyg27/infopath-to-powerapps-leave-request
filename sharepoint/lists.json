@@ -1,0 +1,42 @@
+{
+  "$comment": "SharePoint lists for the modernized leave request. 'source' names the InfoPath field each column replaces (see docs/legacy-analysis.json); null means the column is new.",
+  "lists": [
+    {
+      "title": "Leave Types",
+      "description": "Lookup values that fed the InfoPath LeaveTypes data connection.",
+      "columns": [
+        { "internalName": "Title", "displayName": "Leave type", "type": "Text", "required": true, "source": null },
+        { "internalName": "RequiresJustification", "displayName": "Requires justification", "type": "Boolean", "required": false, "source": null }
+      ],
+      "seed": ["Vacation", "Sick", "Personal", "Unpaid"]
+    },
+    {
+      "title": "Leave Requests",
+      "description": "One item per request. Replaces the InfoPath main submit list.",
+      "columns": [
+        { "internalName": "Title", "displayName": "Employee name", "type": "Text", "required": true, "source": "employeeName" },
+        { "internalName": "RequestedBy", "displayName": "Requested by", "type": "User", "required": true, "source": "requestedBy" },
+        { "internalName": "Manager", "displayName": "Manager", "type": "User", "required": false, "source": "manager" },
+        { "internalName": "LeaveType", "displayName": "Leave type", "type": "Choice", "required": true, "source": "leaveType",
+          "choices": ["Vacation", "Sick", "Personal", "Unpaid"] },
+        { "internalName": "StartDate", "displayName": "Start date", "type": "DateTime", "required": true, "source": "startDate" },
+        { "internalName": "EndDate", "displayName": "End date", "type": "DateTime", "required": true, "source": "endDate" },
+        { "internalName": "HalfDay", "displayName": "Half day", "type": "Boolean", "required": false, "source": "halfDay" },
+        { "internalName": "Justification", "displayName": "Justification", "type": "Note", "required": false, "source": "justification" },
+        { "internalName": "Status", "displayName": "Status", "type": "Choice", "required": true, "source": null,
+          "choices": ["Submitted", "Approved", "Rejected", "Error"], "default": "Submitted" },
+        { "internalName": "ApproverComments", "displayName": "Approver comments", "type": "Note", "required": false, "source": null }
+      ]
+    },
+    {
+      "title": "Flow Log",
+      "description": "Business-visible log written by the approval flow (replaces the SharePoint 2010 workflow history list).",
+      "columns": [
+        { "internalName": "Title", "displayName": "Event", "type": "Text", "required": true, "source": null },
+        { "internalName": "RequestId", "displayName": "Request id", "type": "Number", "required": true, "source": null },
+        { "internalName": "Details", "displayName": "Details", "type": "Note", "required": false, "source": null },
+        { "internalName": "RunUrl", "displayName": "Flow run", "type": "URL", "required": false, "source": null }
+      ]
+    }
+  ]
+}
