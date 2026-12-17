@@ -1,0 +1,298 @@
+{
+  "kind": "InfoPath form",
+  "name": "LeaveRequest",
+  "source": "leave-request.xsn",
+  "summary": {
+    "points": 18,
+    "tier": "Simple",
+    "wave": 1,
+    "convert": 18,
+    "remediate": 0,
+    "redesign": 0,
+    "escalate": 0
+  },
+  "fields": [
+    {
+      "name": "employeeName",
+      "xsd_type": "requiredString",
+      "required": true,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "requestedBy",
+      "xsd_type": "string",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "manager",
+      "xsd_type": "string",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "leaveType",
+      "xsd_type": "requiredString",
+      "required": true,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "startDate",
+      "xsd_type": "date",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "endDate",
+      "xsd_type": "date",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "halfDay",
+      "xsd_type": "boolean",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "justification",
+      "xsd_type": "string",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    }
+  ],
+  "views": [
+    "Request"
+  ],
+  "connections": [
+    "LeaveTypes (sharepointListAdapter)",
+    "Main submit (sharepointListAdapterRW, submit)"
+  ],
+  "warnings": [],
+  "findings": [
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Request / employeeName",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "ContactSelector",
+      "legacy": "Person/Group picker",
+      "disposition": "convert",
+      "target": "Combo box on a Person column",
+      "guidance": "Items = Office365Users.SearchUser({searchTerm: Self.SearchText}) or the column's Choices().",
+      "location": "Request / manager",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "dropdown_lookup",
+      "legacy": "Drop-down list fed by a data connection",
+      "disposition": "convert",
+      "target": "Combo box with Choices() or a lookup source",
+      "guidance": "Use Choices([@List].Column) or Filter() over the source list; check delegation if the list is large.",
+      "location": "Request / leaveType",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "DTPicker",
+      "legacy": "Date picker",
+      "disposition": "convert",
+      "target": "Date picker",
+      "guidance": "Watch time zones: SharePoint stores UTC; set the column's display format explicitly.",
+      "location": "Request / startDate",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "DTPicker",
+      "legacy": "Date picker",
+      "disposition": "convert",
+      "target": "Date picker",
+      "guidance": "Watch time zones: SharePoint stores UTC; set the column's display format explicitly.",
+      "location": "Request / endDate",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "CheckBox",
+      "legacy": "Check box",
+      "disposition": "convert",
+      "target": "Toggle / Check box",
+      "guidance": "Bind to a Yes/No column.",
+      "location": "Request / halfDay",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Request / justification",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "formatting_hide",
+      "legacy": "Formatting rule: hide control",
+      "disposition": "convert",
+      "target": "Visible property",
+      "guidance": "Hide when the condition is true, so Visible is its negation.",
+      "location": "Request / justification",
+      "detail": "my:leaveType != \"Unpaid\"",
+      "power_fx": "Visible: !(leaveType <> \"Unpaid\")",
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "Button",
+      "legacy": "Button",
+      "disposition": "convert",
+      "target": "Button",
+      "guidance": "Move its rule actions into OnSelect.",
+      "location": "Request / SubmitButton",
+      "detail": "Submit",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "data connection",
+      "pattern": "sharepointListAdapter",
+      "legacy": "Data connection: SharePoint list (read)",
+      "disposition": "convert",
+      "target": "SharePoint connector",
+      "guidance": "Add the list as a data source; mind the 500/2,000-row delegation limit.",
+      "location": "LeaveTypes",
+      "detail": "siteUrl=https://contoso.sharepoint.com/sites/hr; sharePointListID={6F1A0C2E-1111-4A4B-9C9C-0F0E0D0C0B0A}",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "data connection",
+      "pattern": "sharepointListAdapterRW",
+      "legacy": "Data connection: SharePoint list (read/write)",
+      "disposition": "convert",
+      "target": "SharePoint connector + SubmitForm/Patch",
+      "guidance": "",
+      "location": "Main submit",
+      "detail": "siteUrl=https://contoso.sharepoint.com/sites/hr; sharePointListID={B2C3D4E5-2222-4A4B-9C9C-0F0E0D0C0B0A}",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "employeeName - \"Employee name is required.\"",
+      "detail": ". = \"\"",
+      "power_fx": "IsBlank(employeeName)",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "endDate - \"End date must be on or after the start date.\"",
+      "detail": "my:endDate < my:startDate",
+      "power_fx": "endDate < startDate",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "justification - \"Keep the justification under 500 characters.\"",
+      "detail": "string-length(.) > 500",
+      "power_fx": "Len(justification) > 500",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "assignmentAction",
+      "legacy": "Action rule: set a field's value",
+      "disposition": "convert",
+      "target": "UpdateContext / Set / Patch",
+      "guidance": "Prefer setting the control's Default or Update over imperative Set where possible.",
+      "location": "ruleSet_1 / Default requester",
+      "detail": "my:requestedBy = xdUser:get-UserName()",
+      "power_fx": "Set(requestedBy, User().FullName)",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "submitAction",
+      "legacy": "Action rule: submit",
+      "disposition": "convert",
+      "target": "SubmitForm() / Patch()",
+      "guidance": "Handle OnSuccess and OnFailure.",
+      "location": "SubmitButton / Submit and close",
+      "detail": "Main submit",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "dialogBoxMessageAction",
+      "legacy": "Action rule: show a message",
+      "disposition": "convert",
+      "target": "Notify()",
+      "guidance": "",
+      "location": "SubmitButton / Submit and close",
+      "detail": "Your leave request was submitted.",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "closeDocumentAction",
+      "legacy": "Action rule: close form",
+      "disposition": "convert",
+      "target": "Exit() or Navigate() back",
+      "guidance": "",
+      "location": "SubmitButton / Submit and close",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    }
+  ]
+}
