@@ -26,12 +26,8 @@ def requests_list():
 def test_every_infopath_field_has_a_column_of_a_compatible_type():
     by_source = {c["source"]: c for c in requests_list()["columns"] if c["source"]}
     for field in ANALYSIS["fields"]:
-        assert field["name"] in by_source, (
-            f"no column for InfoPath field {field['name']}"
-        )
-        assert by_source[field["name"]]["type"] in XSD_TO_SP[field["xsd_type"]], field[
-            "name"
-        ]
+        assert field["name"] in by_source, f"no column for InfoPath field {field['name']}"
+        assert by_source[field["name"]]["type"] in XSD_TO_SP[field["xsd_type"]], field["name"]
 
 
 def test_required_infopath_fields_stay_required():
@@ -50,15 +46,11 @@ def test_list_schema_is_well_formed():
             assert c["type"] in FIELD_TYPES, c
             assert c["internalName"].isidentifier() and " " not in c["internalName"]
             if c["type"] == "Choice":
-                assert (
-                    c["choices"] and c.get("default", c["choices"][0]) in c["choices"]
-                )
+                assert c["choices"] and c.get("default", c["choices"][0]) in c["choices"]
 
 
 def test_leave_type_choices_match_the_lookup_seed():
-    choices = next(
-        c for c in requests_list()["columns"] if c["internalName"] == "LeaveType"
-    )["choices"]
+    choices = next(c for c in requests_list()["columns"] if c["internalName"] == "LeaveType")["choices"]
     seed = next(lst for lst in LISTS if lst["title"] == "Leave Types")["seed"]
     assert choices == seed
 
