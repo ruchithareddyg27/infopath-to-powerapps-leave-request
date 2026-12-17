@@ -1,0 +1,17 @@
+id,type,covers,scenario,steps,expected,legacy_result,modern_result
+UAT-01,functional,validation:employeeName,Employee name blank,Leave Employee name empty and submit,Submit blocked; employee name flagged as required,Not run,Not run
+UAT-02,functional,validation:endDate,End date before start,Start 2027-03-10; End 2027-03-08; submit,Submit blocked with 'End date must be on or after the start date.',Not run,Not run
+UAT-03,functional,validation:justification,Justification over 500 characters,Choose Unpaid; paste 501 characters; submit,Submit blocked with 'Keep the justification under 500 characters.',Not run,Not run
+UAT-04,functional,formatting_hide:justification,Justification hidden for paid leave,Choose Vacation,Justification field not shown,Not run,Not run
+UAT-05,functional,formatting_hide:justification,Justification shown for unpaid leave,Choose Unpaid,Justification field shown,Not run,Not run
+UAT-06,functional,assignmentAction:requestedBy,Requester defaults to signed-in user,Open a new request,Requested by = current user,Not run,Not run
+UAT-07,functional,dropdown_lookup:leaveType,Leave types come from the list,Add 'Bereavement' to Leave Types; open new request,Bereavement available (Choice column updated per runbook),Not run,Not run
+UAT-08,functional,submitAction,Valid request saves,Complete all required fields; submit,Item created with Status = Submitted; success message; back to Home,Not run,Not run
+UAT-09,workflow,CollectDataTask,Manager receives approval,Submit a valid request,Manager gets an approval in Teams/Outlook with a link to the item,Not run,Not run
+UAT-10,workflow,WaitForActivity,Approve updates the item,Manager approves with a comment,Status = Approved; ApproverComments saved; requester emailed,Not run,Not run
+UAT-11,workflow,ApprovalOutcome,Reject updates the item,Manager rejects,Status = Rejected; requester emailed,Not run,Not run
+UAT-12,workflow,IfElseActivity,Missing dates rejected by workflow,Create an item through the list without dates,Status = Rejected; requester emailed; no approval sent,Not run,Not run
+UAT-13,workflow,Catch,Failure is logged,Remove the flow account's access to Flow Log's sibling list; submit,Status = Error; Flow Log entry with run link; run marked Failed,Not run,Not run
+UAT-14,security,permissions,Users see only their requests on Home,Sign in as a second user,Gallery shows only that user's requests,Not run,Not run
+UAT-15,regression,delegation,Home gallery with more than 2000 items,Seed 2500 items; open Home as a requester,No delegation warning; user's items all reachable,Not run,Not run
+UAT-16,smoke,end-to-end,Post-deployment smoke test,Submit then approve then check the log in the target environment,Request approved end to end in under 5 minutes,Not run,Not run
